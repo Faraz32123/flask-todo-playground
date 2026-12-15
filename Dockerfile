@@ -34,6 +34,7 @@ ENV PATH="/opt/venv/bin:${PATH}"
 
 # Install deps in their own layer. The cache mount keeps re-builds fast without
 # bloating the final image. requirements.txt comes from the named "src" context.
+# hadolint ignore=DL3022
 COPY --from=src requirements.txt .
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install -r requirements.txt
@@ -64,6 +65,7 @@ COPY --from=builder /opt/venv /opt/venv
 # named "src" context. Source goes last because it changes most often, so
 # previous layers stay cached.
 COPY            --chown=app:app healthcheck.py ./
+# hadolint ignore=DL3022
 COPY --from=src --chown=app:app app.py         ./
 
 USER 1001
