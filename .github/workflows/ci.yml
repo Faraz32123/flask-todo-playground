@@ -191,8 +191,8 @@ jobs:
           # Default build context: the lab/ directory, because the Dockerfile
           # does `COPY healthcheck.py ./` relative to its build context.
           # `file:` is relative to the workflow's working directory (repo root).
-          context: modules/05-containers/lab
-          file: modules/05-containers/lab/Dockerfile
+          context: .
+          file: Dockerfile
           # Named build context "src" feeds Dockerfile lines:
           #   COPY --from=src requirements.txt .
           #   COPY --from=src --chown=app:app app.py ./
@@ -234,8 +234,8 @@ jobs:
         id: push
         uses: docker/build-push-action@48aba3b46d1b1fec4febb7c5d0c644b249a11355 # v6.10.0
         with:
-          context: modules/05-containers/lab
-          file: modules/05-containers/lab/Dockerfile
+          context: .
+          file: Dockerfile
           build-contexts: |
             src=sample-app
           push: true
