@@ -31,13 +31,33 @@ MAX_TITLE_LEN = 1024
 
 # ---------- Logging ----------
 
+
 class JsonFormatter(logging.Formatter):
     # Standard LogRecord attrs we don't surface as extra fields.
     _RESERVED = {
-        "args", "asctime", "created", "exc_info", "exc_text", "filename",
-        "funcName", "levelname", "levelno", "lineno", "message", "module",
-        "msecs", "msg", "name", "pathname", "process", "processName",
-        "relativeCreated", "stack_info", "taskName", "thread", "threadName",
+        "args",
+        "asctime",
+        "created",
+        "exc_info",
+        "exc_text",
+        "filename",
+        "funcName",
+        "levelname",
+        "levelno",
+        "lineno",
+        "message",
+        "module",
+        "msecs",
+        "msg",
+        "name",
+        "pathname",
+        "process",
+        "processName",
+        "relativeCreated",
+        "stack_info",
+        "taskName",
+        "thread",
+        "threadName",
     }
 
     def format(self, record: logging.LogRecord) -> str:
@@ -243,7 +263,10 @@ def create_todo() -> tuple[Response, int]:
     # errors and reports them as "title required", which sends users on a
     # wild goose chase.
     if not request.is_json:
-        abort(400, description="request body must be JSON (Content-Type: application/json)")
+        abort(
+            400,
+            description="request body must be JSON (Content-Type: application/json)",
+        )
     body: dict[str, Any] = {}
     try:
         parsed = request.get_json(silent=False)
